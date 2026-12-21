@@ -79,6 +79,6 @@ On December 14, 2026, Squads approved a multisig transaction on Solana mainnet w
 
 ## License
 
-Code: Apache-2.0 ([LICENSE](LICENSE)). Texts: CC BY 4.0. Credits: [NOTICE](NOTICE). AI use: learn from WEN, do not clone it ([AI-POLICY.md](AI-POLICY.md)). Security: [SECURITY.md](SECURITY.md).
+Code: Apache-2.0 ([LICENSE](LICENSE)). Texts: CC BY 4.0. Credits: [NOTICE](NOTICE). Open use and the safekeeping of WEN: [OPEN-USE.md](OPEN-USE.md). Agents: [AGENTS.md](AGENTS.md). AI use: learn from WEN, do not clone it ([AI-POLICY.md](AI-POLICY.md)). Security: [SECURITY.md](SECURITY.md).
 
 *Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning. Check it yourself… welcome to the world of WEN.*

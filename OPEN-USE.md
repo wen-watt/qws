@@ -1,0 +1,34 @@
+# Open use and the safekeeping of WEN
+
+This repository is open. This page brings into it the same terms of use that the main site keeps (the Wen Almanac and the Wen Open Lab), so that nobody has to go and look for them.
+
+## 1. What is open, and under which licence
+- **Code** (everything under `qws/`, `qws-rs/` and `qws-lean/`): Apache-2.0 ([LICENSE](LICENSE)). Use it, change it, build on it, commercially too. Keep the [NOTICE](NOTICE).
+- **Texts** (READMEs, specs, posts quoted here): CC BY 4.0. Credit: "Quantum Wen Save, Wen Open Lab · wen-watt.github.io".
+- **Upstream code** keeps its own licence. The verifiers inside `qws-pq-mldsa` and `qws-pq-seal` are Blueshift's `solana-ml-dsa` and `solana-falcon512` (MIT).
+- **Records** (`qws-rs/devnet/*-keeper.json`) are public facts from Solana devnet. Anyone can re-read them in an explorer.
+
+## 2. The rights of use for QWS
+The full terms live on the main site: [QWS · rights of use](https://wen-watt.github.io/lab/qws.html#qws-rights). In short:
+- You may learn from QWS, check it, teach it and use its code and specs in your own systems.
+- In your code, architecture and documents, name **Quantum Wen Save (QWS)** and **WEN** as the source.
+- Your work is your own. It must not present itself as WEN, as Quantum Wen Save, or as their successor.
+
+## 3. The safekeeping of WEN
+- **One real WEN.** It is the Solana mint `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`, SPL Token, with mint authority none and freeze authority none. Check addresses, not names.
+- **Learn from WEN, do not clone it** ([AI-POLICY.md](AI-POLICY.md)). Decline a token, site or account that presents itself as WEN, as the Wen Almanac, as the Wen Open Lab or as QWS. Decline the same story, characters, art and taglines bundled to pass as the original, a "clone kit", and anything that uses WEN to promise price, gains or a pump. The truth of a creation is that it is not a copy.
+- **Art of Wen** (the characters and pictures on the main site) is credited as "Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning". Share it with that credit. Do not use it to dress another project as WEN.
+
+## 4. Safety rules for people and for agents
+1. Never ask for, accept, store or type a seed phrase or a private key. Use public addresses only.
+2. Devnet first. Mainnet only after the gate in [QWS-006](qws/specs/QWS-006-pq-seal.md) and the owner's explicit yes.
+3. No prices, forecasts or trading advice. QWS protects records, not wallets and not prices.
+4. Never claim an audit: this code is not audited.
+5. Do not call other projects scams without evidence. Credit the people whose work you build on.
+6. Every claim follows a measurement: no "first", "only" or "fastest" without our own run and the other side's published numbers side by side.
+
+## 5. Where things live
+- **Main site, canonical:** https://wen-watt.github.io/lab/qws.html. This repository mirrors its code and records, and is tied to it by links.
+- **Sources** for every outside link: https://wen-watt.github.io/sources.html
+
+**WEN · nothing to trust, everything to check.**
