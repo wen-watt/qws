@@ -1,0 +1,70 @@
+name: measure
+# PQ-6 in the Solana VM (both prepared seals at 17, 49 and 61 proofs) and the build hash of qws-pq-seal next to
+# the program deployed on devnet. Results go to the run summary and an artifact. Devnet is only read.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["qws-rs/**", ".github/workflows/measure.yml", "package.json"]
+permissions:
+  contents: read
+jobs:
+  vm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Solana tools (Agave stable)
+        run: |
+          sh -c "$(curl -sSfL https://release.anza.xyz/stable/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+      - name: Build QWS-001 and qws-pq-seal for the VM
+        run: |
+          solana --version
+          cargo build-sbf --manifest-path qws-rs/qws-program/Cargo.toml
+          (cd qws-rs/qws-pq-seal && cargo build-sbf)
+          sha256sum qws-rs/target/deploy/qws_program.so qws-rs/qws-pq-seal/target/deploy/qws_pq_seal.so | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: npm install --no-audit --no-fund
+      - name: Fixture (fresh keys sign D for 17, 49, 61 proofs)
+        run: |
+          eval "$(node qws-rs/tests-svm/qws.pq6-vm.env.mjs)"
+          cd qws-rs/qws-pq-seal && cargo test --release --test host vm_fixture -- --ignored
+      - name: Measure in LiteSVM
+        run: |
+          echo '### PQ-6 in the Solana VM' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          npx tsx qws-rs/tests-svm/qws.pq6-vm.cu.ts | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: The deployed program next to this build
+        continue-on-error: true
+        run: |
+          solana program dump -u https://api.devnet.solana.com Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu /tmp/onchain.so
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import hashlib
+          a=open('qws-rs/qws-pq-seal/target/deploy/qws_pq_seal.so','rb').read(); b=open('/tmp/onchain.so','rb').read()
+          bt=b.rstrip(b'\0'); at=a.rstrip(b'\0')
+          print(f"built {len(a)} B sha256 {hashlib.sha256(at).hexdigest()}")
+          print(f"devnet {len(b)} B (trimmed {len(bt)}) sha256 {hashlib.sha256(bt).hexdigest()}")
+          print("same bytes" if at==bt else "different bytes: the devnet program was built on the keeper machine with its own toolchain")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pq6-vm
+          path: |
+            qws-rs/tests-svm/pq6-vm-cu.json
+            qws-rs/qws-pq-seal/target/vm-fixture.json
+  verifiable:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+      - name: solana-verify
+        run: cargo install solana-verify --locked
+      - name: Verifiable build of qws-pq-seal (Docker, pinned image)
+        run: solana-verify build qws-rs/qws-pq-seal --library-name qws_pq_seal 2>&1 | tail -40
+      - name: Hashes
+        run: |
+          echo '### Verifiable build of qws-pq-seal' >> "$GITHUB_STEP_SUMMARY"
+          echo "build:  $(solana-verify get-executable-hash qws-rs/qws-pq-seal/target/deploy/qws_pq_seal.so)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "devnet: $(solana-verify get-program-hash -u https://api.devnet.solana.com Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu)" | tee -a "$GITHUB_STEP_SUMMARY"

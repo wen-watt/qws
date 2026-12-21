@@ -7,11 +7,14 @@
   "description": "Quantum Wen Save: one-time records on Solana under a post-quantum seal, with no key behind the rules. Devnet only, not audited.",
   "scripts": {
     "test": "node --test qws/qws.test.mjs qws/batch-constant.test.mjs qws/pq-overlay.test.mjs qws/self-quantization.test.mjs qws/human-second.test.mjs qws/pq5-record.test.mjs qws/pq6-record.test.mjs qws/pq6-sizes.test.mjs",
-    "devnet:pq6": "tsx qws-rs/devnet/pq6.ts"
+    "devnet:pq6": "tsx qws-rs/devnet/pq6.ts",
+    "vm:pq6": "tsx qws-rs/tests-svm/qws.pq6-vm.cu.ts"
   },
   "devDependencies": {
     "@noble/post-quantum": "0.7.1",
     "@solana/web3.js": "1.99.0",
-    "tsx": "4.23.15"
+    "tsx": "4.23.15",
+    "@solana/kit": "6.10.0",
+    "litesvm": "1.6.0"
   }
 }

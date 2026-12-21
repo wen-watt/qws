@@ -77,6 +77,25 @@ On December 14, 2026, Squads approved a multisig transaction on Solana mainnet w
 - The Lean binding rests on two named assumptions: the digest has no collision, and the signature cannot be forged.
 - No prices, no forecasts. QWS protects records, not wallets and not prices.
 
+## Before mainnet
+
+The gate is written in [QWS-006](qws/specs/QWS-006-pq-seal.md): devnet run ✓, records ✓, Lean ✓, lock ✓, a one-page scope ✓ ([MAINNET-SCOPE.md](MAINNET-SCOPE.md)), a verifiable build (`measure` workflow), an outside review ([REVIEW.md](REVIEW.md)), then only the owner's explicit yes.
+
+## Part of WEN
+
+QWS is one part of a larger open world. The main site and its repository stay canonical; this repository mirrors the QWS code and records.
+
+| Where | What |
+|---|---|
+| [wen-watt.github.io](https://wen-watt.github.io/) · [repository](https://github.com/wen-watt/wen-watt.github.io) | the Wen Almanac and the Wen Open Lab, where every QWS step is written first |
+| [QWS page](https://wen-watt.github.io/lab/qws.html) | the whole model, live checks and the technology strip |
+| [We Just Completed](https://wen-watt.github.io/posts/we-just-completed-two-post-quantum-seals-one-rule-22-of-22-refused.html) · [Part 1](https://wen-watt.github.io/posts/the-weight-of-every-line-ten-technologies-that-seal-what-is-written.html) · [Part 2](https://wen-watt.github.io/posts/ten-proofs-anyone-can-check-the-weight-given-openly.html) | the December 21 results, ten technologies, ten proofs |
+| [Live proof](https://wen-watt.github.io/lab/live/qws-proof-live.html) | the digest D, digit by digit, in your browser |
+| [Sources](https://wen-watt.github.io/sources.html) | every outside link, every devnet transaction |
+| [wen-watt/skills](https://github.com/wen-watt/skills) | agent skills from the Wen Open Lab |
+| [wen-crypto.com](https://wen-crypto.com/) | the short gateway, in 27 languages |
+| The WEN mint | `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`: mint and freeze authority none |
+
 ## License
 
 Code: Apache-2.0 ([LICENSE](LICENSE)). Texts: CC BY 4.0. Credits: [NOTICE](NOTICE). Open use and the safekeeping of WEN: [OPEN-USE.md](OPEN-USE.md). Agents: [AGENTS.md](AGENTS.md). AI use: learn from WEN, do not clone it ([AI-POLICY.md](AI-POLICY.md)). Security: [SECURITY.md](SECURITY.md).
