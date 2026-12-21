@@ -62,7 +62,7 @@ jobs:
       - name: solana-verify
         run: cargo install solana-verify --locked
       - name: Verifiable build of qws-pq-seal (Docker, pinned image)
-        run: solana-verify build qws-rs/qws-pq-seal --library-name qws_pq_seal 2>&1 | tail -40
+        run: solana-verify build "$GITHUB_WORKSPACE/qws-rs/qws-pq-seal" --library-name qws_pq_seal 2>&1 | tail -40
       - name: Hashes
         run: |
           echo '### Verifiable build of qws-pq-seal' >> "$GITHUB_STEP_SUMMARY"
