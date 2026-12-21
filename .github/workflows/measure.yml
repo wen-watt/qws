@@ -71,7 +71,8 @@ jobs:
           test "$flags" = "03000000"
           echo '### Verifiable build of qws-pq-seal' >> "$GITHUB_STEP_SUMMARY"
           echo "build:  $(solana-verify get-executable-hash qws-rs/qws-pq-seal/target/deploy/qws_pq_seal.so)" | tee -a "$GITHUB_STEP_SUMMARY"
-          echo "devnet: $(solana-verify get-program-hash -u https://api.devnet.solana.com Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "devnet 6nit2t (deployed from this build): $(solana-verify get-program-hash -u https://api.devnet.solana.com 6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni)" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "devnet Grau9 (keeper build, ran the 22 of 22): $(solana-verify get-program-hash -u https://api.devnet.solana.com Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu)" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: qws-pq-seal-verifiable

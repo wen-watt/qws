@@ -26,6 +26,7 @@ Canonical home: [wen-watt.github.io/lab/qws.html](https://wen-watt.github.io/lab
 | **qws-pq-mldsa** (PQ-5) | ML-DSA-44 with a prepared key, over D | 20,544 B | 2,420 B | 306,660 CU | `BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k` | none |
 | **qws-pq-seal** (PQ-6) · Falcon-512 | prepared key, pinned to its registry | 1,024 B | 666 B | **223,143 CU** | `Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu` | none |
 | **qws-pq-seal** (PQ-6) · ML-DSA-44 | prepared key, pinned to its registry | 20,544 B | 2,420 B | **319,121 CU** | `Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu` | none |
+| **qws-pq-seal** · verifiable build | the same seal, deployed from the CI verifiable build; hash on chain = build `1d9f6df9…` | | | | `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni` | none |
 
 All records in one readable file: [RECORDS.md](RECORDS.md). Every transaction of every run is recorded unchanged, with its signature and an explorer link, in `qws-rs/devnet/pq3-devnet-keeper.json`, `pq5-devnet-keeper.json` and `pq6-devnet-keeper.json`. Tests check each record.
 
@@ -66,6 +67,7 @@ bash qws-lean/check.sh
 (cd qws-rs/qws-pq-seal && cargo test --release)
 (cd qws-rs/qws-pq-mldsa && cargo test --release)
 solana program show Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu --url devnet
+solana-verify get-program-hash -u devnet 6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni   # = 1d9f6df9…, the verifiable build
 ```
 
 To repeat a devnet run, follow [`qws-rs/devnet/README.md`](qws-rs/devnet/README.md). The scripts refuse any network except devnet, read a one-time CLI key locally, and never print it.
@@ -83,7 +85,7 @@ On December 14, 2026, Squads approved a multisig transaction on Solana mainnet w
 
 ## Before mainnet
 
-The gate is written in [QWS-006](qws/specs/QWS-006-pq-seal.md): devnet run ✓, records ✓, Lean ✓, lock ✓, a one-page scope ✓ ([MAINNET-SCOPE.md](MAINNET-SCOPE.md)), a verifiable build ✓ in CI (`measure` workflow; the next deployment comes from it), an outside review ([REVIEW.md](REVIEW.md)), then only the owner's explicit yes.
+The gate is written in [QWS-006](qws/specs/QWS-006-pq-seal.md): devnet run ✓, records ✓, Lean ✓, lock ✓, a one-page scope ✓ ([MAINNET-SCOPE.md](MAINNET-SCOPE.md)), a verifiable build ✓ and a deployment from it ✓ (Dec 21: `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni`, hash on chain = build `1d9f6df9…b396`, locked), an outside review ([REVIEW.md](REVIEW.md)), then only the owner's explicit yes.
 
 ## Part of WEN
 
