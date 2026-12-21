@@ -27,7 +27,7 @@ Canonical home: [wen-watt.github.io/lab/qws.html](https://wen-watt.github.io/lab
 | **qws-pq-seal** (PQ-6) · Falcon-512 | prepared key, pinned to its registry | 1,024 B | 666 B | **223,143 CU** | `Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu` | none |
 | **qws-pq-seal** (PQ-6) · ML-DSA-44 | prepared key, pinned to its registry | 20,544 B | 2,420 B | **319,121 CU** | `Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu` | none |
 
-Every transaction of every run is recorded unchanged, with its signature and an explorer link, in `qws-rs/devnet/pq3-devnet-keeper.json`, `pq5-devnet-keeper.json` and `pq6-devnet-keeper.json`. Tests check each record.
+All records in one readable file: [RECORDS.md](RECORDS.md). Every transaction of every run is recorded unchanged, with its signature and an explorer link, in `qws-rs/devnet/pq3-devnet-keeper.json`, `pq5-devnet-keeper.json` and `pq6-devnet-keeper.json`. Tests check each record.
 
 ## How it works
 
