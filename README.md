@@ -85,7 +85,7 @@ On December 14, 2026, Squads approved a multisig transaction on Solana mainnet w
 
 ## Before mainnet
 
-The gate is written in [QWS-006](qws/specs/QWS-006-pq-seal.md): devnet run ✓, records ✓, Lean ✓, lock ✓, a one-page scope ✓ ([MAINNET-SCOPE.md](MAINNET-SCOPE.md)), a verifiable build ✓ and a deployment from it ✓ (Dec 21: `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni`, hash on chain = build `1d9f6df9…b396`, locked), an outside review ([REVIEW.md](REVIEW.md)), then the owner's explicit yes (given 2026-12-21; mainnet only after the outside review).
+The gate is written in [QWS-006](qws/specs/QWS-006-pq-seal.md): devnet run ✓, records ✓, Lean ✓, lock ✓, a one-page scope ✓ ([MAINNET-SCOPE.md](MAINNET-SCOPE.md)), a verifiable build ✓ and a deployment from it ✓ (Dec 21: `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni`, hash on chain = build `1d9f6df9…b396`, locked), one open question (does QWS-001 itself require the seal? see [REVIEW.md](REVIEW.md)), an outside review, then the owner's explicit yes (given 2026-12-21; mainnet only after the outside review).
 
 ## Part of WEN
 
