@@ -45,6 +45,8 @@ Error codes are kept apart by program: QWS-001 `1, 2, 3, 10–16, 20` · qws-pq-
 | **S1 on devnet** | 22 of 22 refusals with the expected code | `qws-rs/devnet/pq6.ts` · `pq6-devnet-keeper.json` |
 | **Constants from bytes** | B = 22 in a legacy transaction; 17 with the seal (1,230 of 1,232 B); 61 at 8,192 B (trace binds) | `qws/batch-constant.mjs` · `qws/pq6-sizes.mjs` |
 | **The divisor** | CU per proof at 17: Falcon prepared 13,126 · ML-DSA prepared 18,771 | `qws/pq6-record.test.mjs` |
+| **In the Solana VM, 49 and 61 proofs** | ML-DSA-44 401,775 CU at 49 (8,199 per proof), 433,195 at 61; Falcon-512 296,113–306,150 at 49, 327,283–337,318 at 61 (three CI runs) | `qws-rs/tests-svm/pq6-vm-ci.json` · `measure` workflow |
+| **Verifiable build** | `solana-verify` in CI, hash `a6050681…`; the locked devnet program predates it, so the next deployment comes from it | `measure` workflow, job `verifiable` |
 
 ## Repository
 
@@ -79,7 +81,7 @@ On December 14, 2026, Squads approved a multisig transaction on Solana mainnet w
 
 ## Before mainnet
 
-The gate is written in [QWS-006](qws/specs/QWS-006-pq-seal.md): devnet run ✓, records ✓, Lean ✓, lock ✓, a one-page scope ✓ ([MAINNET-SCOPE.md](MAINNET-SCOPE.md)), a verifiable build (`measure` workflow), an outside review ([REVIEW.md](REVIEW.md)), then only the owner's explicit yes.
+The gate is written in [QWS-006](qws/specs/QWS-006-pq-seal.md): devnet run ✓, records ✓, Lean ✓, lock ✓, a one-page scope ✓ ([MAINNET-SCOPE.md](MAINNET-SCOPE.md)), a verifiable build ✓ in CI (`measure` workflow; the next deployment comes from it), an outside review ([REVIEW.md](REVIEW.md)), then only the owner's explicit yes.
 
 ## Part of WEN
 
