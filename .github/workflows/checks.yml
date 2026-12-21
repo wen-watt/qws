@@ -1,0 +1,33 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - name: Model, records and sizes against real serialization
+        run: npm test
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Lean 4.36.0
+        run: |
+          curl -sSL -o /tmp/lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo "/tmp/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: 30 theorems, standard axioms only, no sorry
+        run: bash qws-lean/check.sh
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: qws-pq-seal host tests (two prepared seals, pin, A2, S1 Falcon)
+        run: cd qws-rs/qws-pq-seal && cargo test --release
+      - name: qws-pq-mldsa host tests and S1 stress (9,180 refused)
+        run: cd qws-rs/qws-pq-mldsa && cargo test --release

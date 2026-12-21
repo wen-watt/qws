@@ -1,0 +1,84 @@
+# QWS · Quantum Wen Save
+
+**One-time records on Solana under a post-quantum seal, with no key behind the rules.**
+A receipt, a warranty or a pass is written once, sealed by Falcon-512 or ML-DSA-44 over exactly the batch its transaction records, and can never be rewritten. **WEN · nothing to trust, everything to check.**
+
+Canonical home: [wen-watt.github.io/lab/qws.html](https://wen-watt.github.io/lab/qws.html) · the whole road in one post: [One Seal, Two Lattices](https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html) · **devnet only, not audited.**
+
+## We just completed (Solana devnet, December 21, 2026)
+
+- **Falcon-512 + ML-DSA-44.** One locked rule accepted two post-quantum seals over the same batch. Falcon-512 sealed 17 one-time proofs in **223,143 CU** and ML-DSA-44 in **319,121 CU**, each in one 1,230-byte transaction.
+- **Key pin.** Each post-quantum key is pinned to its registry, once, and only with the registry's own signature. Any other key is refused with `0x40` before a single lattice operation.
+- **S1 on chain.** 22 forgeries and wrong keys were sent; **all 22 were refused**, each with its own code, and nothing was written.
+- **ML-DSA-44, naive vs prepared.** The naive path spent all 1,400,000 CU and failed; the prepared key passed at 306,660 CU.
+- **Lean 4.** The binding is proved: if the seal accepts a batch, it is the signed batch, and a key that is not pinned is refused. **30 theorems**, standard axioms only.
+- **Authority: none.** Every program of the run is locked. Nobody, including us, can change the rules.
+- **SIMD-0742.** From real serialization, an 8,192-byte transaction holds **61 proofs**. The limit is the 64-instruction trace, not the bytes.
+
+## Programs
+
+| Program | What it does | Key | Seal | 17 proofs + seal | Devnet program ID | Upgrade |
+|---|---|---|---|---|---|---|
+| **QWS-001** (`qws-rs/qws-program`) | the registry: a proof used once is used forever (`REPLAY 1`), a full registry evicts nothing (`FULL 2`) | — | — | — | `2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C` | none |
+| **qws-pq-verify** (PQ-3) | Falcon-512, general build, over D | 897 B | ≤ 666 B | 657,980 CU | `55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG` | none |
+| **qws-pq-mldsa** (PQ-5) | ML-DSA-44 with a prepared key, over D | 20,544 B | 2,420 B | 306,660 CU | `BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k` | none |
+| **qws-pq-seal** (PQ-6) · Falcon-512 | prepared key, pinned to its registry | 1,024 B | 666 B | **223,143 CU** | `Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu` | none |
+| **qws-pq-seal** (PQ-6) · ML-DSA-44 | prepared key, pinned to its registry | 20,544 B | 2,420 B | **319,121 CU** | `Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu` | none |
+
+Every transaction of every run is recorded unchanged, with its signature and an explorer link, in `qws-rs/devnet/pq3-devnet-keeper.json`, `pq5-devnet-keeper.json` and `pq6-devnet-keeper.json`. Tests check each record.
+
+## How it works
+
+1. **The digest D.** D = SHA-256 of `"QWS-PQ1/batch/v0"`, the program, the mint, the registry, the epoch, the count and every proof in order. Change one bit and D changes.
+2. **One seal, one batch, one transaction.** The checking program reads the UseProof instructions of its own transaction, rebuilds D and checks the seal over D. Any mismatch returns `4` (BAD_DIGEST). The whole transaction fails and no proof is recorded.
+3. **The key pin (PQ-6).** The pin account at `["qws-pin", registry]` holds the algorithm and a hash of the exact key bytes. It is made once, only with the registry's signature (`0x45` without it, `0x44` for a second pin). Verify checks the pin first: any other key gets `0x40`.
+4. **Zero keys.** Every program is locked with `--final`. A fix is a new program at a new address.
+
+Error codes are kept apart by program: QWS-001 `1, 2, 3, 10–16, 20` · qws-pq-verify `4, 0x10–0x12` · qws-pq-mldsa `4, 0x30–0x32` · qws-pq-seal `4, 0x40–0x46`.
+
+## Proved, tested, measured
+
+| | What | Where |
+|---|---|---|
+| **Lean 4** | 30 theorems: the batch bound (`batch_bound`, `refuses_23`), the registry (`no_replay`, `never_evict`), the binding (`binding`, `code4`, `nothing_written`) and the pin (`pin_binds`, `unpinned_refused`, `pin_once`); standard axioms only | `qws-lean/` · `bash qws-lean/check.sh` |
+| **S1 on the host** | ML-DSA-44: 1 accepted, 9,180 refused, plus 64 other keys refused. Falcon-512: 1 accepted, 5,153 refused | `qws-rs/qws-pq-mldsa/tests/stress.rs` · `qws-rs/qws-pq-seal/tests/host.rs` |
+| **S1 on devnet** | 22 of 22 refusals with the expected code | `qws-rs/devnet/pq6.ts` · `pq6-devnet-keeper.json` |
+| **Constants from bytes** | B = 22 in a legacy transaction; 17 with the seal (1,230 of 1,232 B); 61 at 8,192 B (trace binds) | `qws/batch-constant.mjs` · `qws/pq6-sizes.mjs` |
+| **The divisor** | CU per proof at 17: Falcon prepared 13,126 · ML-DSA prepared 18,771 | `qws/pq6-record.test.mjs` |
+
+## Repository
+
+```
+qws/        the JavaScript model, the specs QWS-001…006, and tests against real serialization and every devnet record
+qws-rs/     the programs (qws-program, qws-core, qws-pq-verify, qws-pq-mldsa, qws-pq-seal), LiteSVM runs, devnet scripts and records
+qws-lean/   the Lean 4 theorems (QWS.lean, Binding.lean) and check.sh
+```
+
+## Run it
+
+```bash
+npm install && npm test
+bash qws-lean/check.sh
+(cd qws-rs/qws-pq-seal && cargo test --release)
+(cd qws-rs/qws-pq-mldsa && cargo test --release)
+solana program show Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu --url devnet
+```
+
+To repeat a devnet run, follow [`qws-rs/devnet/README.md`](qws-rs/devnet/README.md). The scripts refuse any network except devnet, read a one-time CLI key locally, and never print it.
+
+## Beside us
+
+On December 14, 2026, Squads approved a multisig transaction on Solana mainnet with two post-quantum signers, ML-DSA-44 and Falcon-512, using Blueshift's open verifiers. Their key protects **who acts**: a vote, an account. QWS protects **what is written**: a batch of one-time records, sealed by the same two lattices, with each key pinned to its registry. These are two layers of one future: a parallel of use, with no claimed connection. The verifiers inside `qws-pq-mldsa` and `qws-pq-seal` are Blueshift's `solana-ml-dsa` and `solana-falcon512` (MIT).
+
+## What we do not claim
+
+- Not "the first", not "the only path", not "faster than everyone". The Falcon and ML-DSA numbers compare these builds under this rule; they are not a ranking of the algorithms.
+- Devnet only. Not audited. Mainnet only after the gate in QWS-006 and the owner's explicit yes.
+- The Lean binding rests on two named assumptions: the digest has no collision, and the signature cannot be forged.
+- No prices, no forecasts. QWS protects records, not wallets and not prices.
+
+## License
+
+Code: Apache-2.0 ([LICENSE](LICENSE)). Texts: CC BY 4.0. Credits: [NOTICE](NOTICE). AI use: learn from WEN, do not clone it ([AI-POLICY.md](AI-POLICY.md)). Security: [SECURITY.md](SECURITY.md).
+
+*Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning. Check it yourself… welcome to the world of WEN.*

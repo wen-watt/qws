@@ -1,0 +1,8 @@
+target/
+node_modules/
+qws-rs/devnet/local/
+qws-rs/devnet/*-devnet.json
+.lake/
+lake-manifest.json
+*.so
+.DS_Store

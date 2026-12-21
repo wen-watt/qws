@@ -1,0 +1,17 @@
+{
+  "name": "Quantum Wen Save (QWS)",
+  "project_url": "https://wen-watt.github.io/lab/qws.html",
+  "contacts": "link:https://github.com/wen-watt/qws/issues",
+  "policy": "https://github.com/wen-watt/qws/blob/main/SECURITY.md",
+  "source_code": "https://github.com/wen-watt/qws",
+  "preferred_languages": "en",
+  "auditors": "None: not audited",
+  "networks": "devnet only",
+  "programs": {
+    "qws-001": "2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C",
+    "qws-pq-verify": "55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG",
+    "qws-pq-mldsa": "BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k",
+    "qws-pq-seal": "Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu"
+  },
+  "upgrade_authority": "none (all four, --final)"
+}
