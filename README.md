@@ -3,6 +3,8 @@
 **One-time records on Solana under a post-quantum seal, with no key behind the rules.**
 A receipt, a warranty or a pass is written once, sealed by Falcon-512 or ML-DSA-44 over exactly the batch its transaction records, and can never be rewritten. **WEN · nothing to trust, everything to check.**
 
+**See it live, as anyone can:** [wen-watt.github.io/qws](https://wen-watt.github.io/qws/) reads Solana devnet from your browser, with no wallet: the programs, the registries and their pinned keys.
+
 Canonical home: [wen-watt.github.io/lab/qws.html](https://wen-watt.github.io/lab/qws.html) · the whole road in one post: [One Seal, Two Lattices](https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html) · **devnet only, not audited.**
 
 ## We just completed (Solana devnet, December 21, 2026)
@@ -90,6 +92,7 @@ QWS is one part of a larger open world. The main site and its repository stay ca
 | Where | What |
 |---|---|
 | [wen-watt.github.io](https://wen-watt.github.io/) · [repository](https://github.com/wen-watt/wen-watt.github.io) | the Wen Almanac and the Wen Open Lab, where every QWS step is written first |
+| [QWS live](https://wen-watt.github.io/qws/) | the web version for everyone: devnet read live, no wallet |
 | [QWS page](https://wen-watt.github.io/lab/qws.html) | the whole model, live checks and the technology strip |
 | [We Just Completed](https://wen-watt.github.io/posts/we-just-completed-two-post-quantum-seals-one-rule-22-of-22-refused.html) · [Part 1](https://wen-watt.github.io/posts/the-weight-of-every-line-ten-technologies-that-seal-what-is-written.html) · [Part 2](https://wen-watt.github.io/posts/ten-proofs-anyone-can-check-the-weight-given-openly.html) | the December 21 results, ten technologies, ten proofs |
 | [Live proof](https://wen-watt.github.io/lab/live/qws-proof-live.html) | the digest D, digit by digit, in your browser |
