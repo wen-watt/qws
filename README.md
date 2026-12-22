@@ -74,7 +74,11 @@ To repeat a devnet run, follow [`qws-rs/devnet/README.md`](qws-rs/devnet/README.
 
 ## Questions readers ask
 
-Is the registry a ring? How does a 2,420-byte signature fit in 1,230 bytes? Does Lean prove the Rust program? What does "used once" mean? Answered from the code in [DEVNET-STAGE.md](DEVNET-STAGE.md#questions-readers-ask-answered-from-the-code).
+Is the registry a ring? How does a 2,420-byte signature fit in 1,230 bytes? Does Lean prove the Rust program? What does "used once" mean? How do the checks work together? Answered from the code in [DEVNET-STAGE.md](DEVNET-STAGE.md#questions-readers-ask-answered-from-the-code).
+
+## Next: version 2 (design)
+
+[QWS-007](qws/specs/QWS-007-sealed-registry.md) is one program that is both the registry and the seal check. Nothing is written without a seal, the seal names the sender, and each proof enters once for everyone. By serialization it holds 28 records in one sealed legacy transaction, against 17 now. The program is not written yet.
 
 ## Beside us
 

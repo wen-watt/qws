@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "description": "Quantum Wen Save: one-time records on Solana under a post-quantum seal, with no key behind the rules. Devnet only.",
   "scripts": {
-    "test": "node --test qws/qws.test.mjs qws/batch-constant.test.mjs qws/pq-overlay.test.mjs qws/self-quantization.test.mjs qws/human-second.test.mjs qws/pq5-record.test.mjs qws/pq6-record.test.mjs qws/pq6-sizes.test.mjs qws/pq6-vm-ci.test.mjs qws/pq6-verified.test.mjs qws/pq6-verified-run.test.mjs",
+    "test": "node --test qws/qws.test.mjs qws/batch-constant.test.mjs qws/pq-overlay.test.mjs qws/self-quantization.test.mjs qws/human-second.test.mjs qws/pq5-record.test.mjs qws/pq6-record.test.mjs qws/pq6-sizes.test.mjs qws/pq6-vm-ci.test.mjs qws/pq6-verified.test.mjs qws/pq6-verified-run.test.mjs qws/qws007-size.test.mjs",
     "devnet:pq6": "tsx qws-rs/devnet/pq6.ts",
     "vm:pq6": "tsx qws-rs/tests-svm/qws.pq6-vm.cu.ts"
   },
