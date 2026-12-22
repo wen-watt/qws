@@ -1,6 +1,6 @@
 # QWS · Quantum Wen Save
 
-**One-time records on Solana under a post-quantum seal, with no key behind the rules.** Solana devnet, version 1.
+**One-time records on Solana under a post-quantum seal, with no key behind the rules.** Solana devnet, versions 1 and 2.
 
 > In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 32 bytes: a hash of the proof, the sender, the mint and the epoch. An entry is sealed when conditions S1 to S5 hold. If any instruction of its transaction fails, none of its entries stay.
 
@@ -127,9 +127,17 @@ qws-lean/   the Lean 4 theorems (QWS.lean, Binding.lean, and Sealed.lean, Sorted
 
 [QWS-007](qws/specs/QWS-007-sealed-registry.md) is one program for the registry and the seal. Nothing is written without a seal, the seal names the sender, and a proof enters a registry once for everyone. The program is [`qws-sealed`](qws-rs/qws-sealed/src/lib.rs): tested on the host and in the Solana VM ([record](qws-rs/tests-svm/qws007-vm.json)), its model proved in Lean ([`Sealed.lean`](qws-lean/Sealed.lean), [`Sorted.lean`](qws-lean/Sorted.lean)), and every check in the code watched by a test ([`checks.json`](qws-rs/qws-sealed/checks.json)). It runs on Solana devnet at `Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3` from the verifiable build, with no upgrade key: [what devnet itself says](qws-rs/devnet/sealed-on-chain.json), read once a week by CI. Mainnet is a separate decision, and nothing is deployed there: [what it would protect, and what it would not](MAINNET-SCOPE.md). Reviews are welcome at any time: [REVIEW.md](REVIEW.md).
 
+**Before you build on it:** [notes for integrators](qws-rs/qws-sealed/README.md).
+- **Fill the batch.** One seal is checked per transaction. A single record costs about 26 times the compute per entry of a full batch of 28 with Falcon-512, and about 27 times with ML-DSA-44.
+- **The client builds legacy transactions, without a lookup table,** and does not switch by the number of records.
+- **The same key bytes in a new account are the same authority, by design.** A new key means a new registry.
+- **Every bad count and length has its own code,** decided before the seal is looked at.
+
 ## Beside us
 
 On December 14, 2026, Squads approved a multisig transaction on Solana mainnet with two post-quantum signers, ML-DSA-44 and Falcon-512, using Blueshift's open verifiers. Their key protects **who acts**: a vote, an account. QWS protects **what is written**: one-time records, sealed by the same two lattices, with each key pinned to its registry. These are two layers of one future: a parallel of use, with no claimed connection. The verifiers inside `qws-pq-mldsa` and `qws-pq-seal` are Blueshift's `solana-ml-dsa` and `solana-falcon512` (MIT).
+
+Layer by layer, with dates anyone can check: [what is theirs, what is ours](qws/notes/ours-and-theirs.md).
 
 ## Part of WEN
 
