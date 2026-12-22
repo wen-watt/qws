@@ -50,6 +50,26 @@ All five together. Finding a seal check in the transaction is not enough.
 
 QWS protects records, not wallets and not prices. The compute figures compare these builds under this rule; they do not rank the algorithms.
 
+## Where to look
+
+What a reader of a few files cannot see, and its place:
+
+| Code | Question | Place |
+|---|---|---|
+| W1 | Were the 17 records the same for both seals? | [`pq6.ts`](qws-rs/devnet/pq6.ts) |
+| W2 | What are the digests D themselves? | [`digests.json`](qws/digests.json), [`digests.test.mjs`](qws/digests.test.mjs) |
+| W3 | What exactly do the registries hold? | [`digests.json`](qws/digests.json) |
+| W4 | Where are the setup steps? | [`pq6-devnet-keeper.json`](qws-rs/devnet/pq6-devnet-keeper.json), [`pq6-devnet-6nit2t-keeper.json`](qws-rs/devnet/pq6-devnet-6nit2t-keeper.json) |
+| W5 | Where is the capacity of 64? | [`pq6.ts`](qws-rs/devnet/pq6.ts), [`nullifier.rs`](qws-rs/qws-core/src/nullifier.rs) |
+| W6 | Can another command of QWS-001 change a registry? | [`threshold.rs`](qws-rs/qws-core/src/threshold.rs), [`result.test.mjs`](qws/result.test.mjs) |
+| W7 | Who makes the signatures? | [`host.rs`](qws-rs/qws-pq-seal/tests/host.rs), [`Cargo.toml`](qws-rs/qws-pq-seal/Cargo.toml) |
+| W8 | Where are the 14,333 host refusals? | [`stress.rs`](qws-rs/qws-pq-mldsa/tests/stress.rs), [`host.rs`](qws-rs/qws-pq-seal/tests/host.rs) |
+| W9 | Do the earlier seal programs use the same D? | [`lib.rs`](qws-rs/qws-pq-verify/src/lib.rs), [`lib.rs`](qws-rs/qws-pq-mldsa/src/lib.rs) |
+| W10 | Which axioms do the theorems use? | [`Axioms.lean`](qws-lean/Axioms.lean), [`check.sh`](qws-lean/check.sh) |
+| W11 | Can the scripts reach another network or show a key? | [`pq6.ts`](qws-rs/devnet/pq6.ts), [`README.md`](qws-rs/devnet/README.md) |
+| W12 | Where is the WEN mint without keys? | [`wen-mint-snapshot.json`](qws-rs/tests-svm/wen-mint-snapshot.json), [`wen_custody.rs`](qws-rs/qws-core/src/wen_custody.rs) |
+| W13 | Where are the questions of the record check? | [`record-check-2026-12-22.md`](qws/reviews/record-check-2026-12-22.md) |
+
 ## Programs
 
 | Program | What it does | Key | Seal | 17 proofs + seal | Devnet program ID | Upgrade |
@@ -93,7 +113,7 @@ On the host, one seal was accepted and 14,333 altered batches or signatures were
 ## Repository
 
 ```
-RESULT.md   the result: constants K1–K14, conditions S1–S5, limits L1–L8
+RESULT.md   the result: constants K1–K14, conditions S1–S5, limits L1–L8, where to look W1–W13
 RECORDS.md  the records of every run in one readable file
 qws/        result.json, the JavaScript model, the specs QWS-001…007, and tests against real serialization and every devnet record
 qws-rs/     the programs (qws-program, qws-core, qws-pq-verify, qws-pq-mldsa, qws-pq-seal), LiteSVM runs, devnet scripts and records
