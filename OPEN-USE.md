@@ -5,7 +5,7 @@ This repository is open. This page brings into it the same terms of use that the
 ## 1. What is open, and under which licence
 - **Code** (everything under `qws/`, `qws-rs/` and `qws-lean/`): Apache-2.0 ([LICENSE](LICENSE)). Use it, change it, build on it, commercially too. Keep the [NOTICE](NOTICE).
 - **Texts** (READMEs, specs, posts quoted here): CC BY 4.0. Credit: "Quantum Wen Save, Wen Open Lab · wen-watt.github.io".
-- **Upstream code** keeps its own licence. The verifiers inside `qws-pq-mldsa` and `qws-pq-seal` are Blueshift's `solana-ml-dsa` and `solana-falcon512` (MIT).
+- **Upstream code** keeps its own licence. The verifiers inside `qws-pq-mldsa`, `qws-pq-seal` and `qws-sealed` are Blueshift's `solana-ml-dsa` and `solana-falcon512` (MIT).
 - **Records** (`qws-rs/devnet/*-keeper.json`) are public facts from Solana devnet. Anyone can re-read them in an explorer.
 
 ## 2. The rights of use for QWS

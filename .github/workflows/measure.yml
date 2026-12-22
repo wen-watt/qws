@@ -54,6 +54,30 @@ jobs:
           path: |
             qws-rs/tests-svm/pq6-vm-cu.json
             qws-rs/qws-pq-seal/target/vm-fixture.json
+  sealed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Solana tools (Agave stable)
+        run: |
+          sh -c "$(curl -sSfL https://release.anza.xyz/stable/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+      - run: npm install --no-audit --no-fund
+      - name: Version 2 (QWS-007), built and run in LiteSVM with fresh one-time keys
+        run: |
+          set -o pipefail
+          node qws-rs/tests-svm/qws.sealed-vm.env.mjs
+          (cd qws-rs/qws-sealed && cargo test --release --test host vm_fixture -- --ignored && cargo build-sbf)
+          echo '### QWS-007 in the Solana VM' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          npx tsx qws-rs/tests-svm/qws.sealed-vm.cu.ts | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qws007-vm
+          path: qws-rs/tests-svm/qws007-vm.json
   verifiable:
     runs-on: ubuntu-latest
     continue-on-error: true

@@ -24,8 +24,8 @@ WEN · nothing to trust, everything to check.
 | [K10](RESULT.md#k10--accounts-apart) | Accounts apart | QWS-001 has one more kind of account, and its commands write only to an account of exactly 376 bytes. A registry takes 44 + 32c bytes. No whole c gives 376, so no other command of the program can write over a registry. |
 | [K11](RESULT.md#k11--same-bytes) | Same bytes | The seal program 6nit2t… on devnet has the hash of the build that CI repeats from this source with solana-verify and --arch v3. This holds for 6nit2t… only. The earlier Grau9… was built on the keeper's machine, and QWS-001 has no such record yet. |
 | [K12](RESULT.md#k12--no-upgrade-key) | No upgrade key | All five QWS programs on devnet show Authority: none. Nobody can change them. A fix is a new program at a new address. |
-| [K13](RESULT.md#k13--proved-in-a-model) | Proved in a model | 30 Lean 4 theorems, 16 in QWS.lean and 14 in Binding.lean, checked by the kernel without added axioms. They speak about a model. Three things are assumed by name: D has no collision, the key hash has no collision, and the seal accepts one digest, the signed one. A key that signs many batches is the next theorem to write. |
-| [K14](RESULT.md#k14--next-a-design) | Next, a design | Version 2 is one program for the registry and the seal. Nothing is written without a seal, the seal names the sender, and a proof enters a registry once for everyone. 28 records fit in one legacy transaction of 1,221 bytes. It is a specification; the program is not written. |
+| [K13](RESULT.md#k13--proved-in-a-model) | Proved in a model | 30 Lean 4 theorems, 16 in QWS.lean and 14 in Binding.lean, checked by the kernel without added axioms. They speak about a model. Three things are assumed by name: D has no collision, the key hash has no collision, and the seal accepts one digest, the signed one. A key that signs many batches is covered in the model of version 2, K14. |
+| [K14](RESULT.md#k14--next-version-2-written-not-deployed) | Next: version 2, written, not deployed | Version 2 is one program for the registry and the seal. Nothing is written without a seal, the seal names the sender, and a proof enters a registry once for everyone. 28 records fit in one legacy transaction of 1,221 bytes. In the Solana VM, with 1,008 entries already there, they took 192,272 CU with Falcon-512 and 298,036 CU with ML-DSA-44. The program is written, tested on the host and in the VM, and its model is proved in 15 theorems. It is not deployed. |
 
 ## When an entry is sealed
 
@@ -91,7 +91,7 @@ All records in one readable file: [RECORDS.md](RECORDS.md). Every transaction of
 4. **The seal.** Falcon-512 or ML-DSA-44 is verified over D. Another batch, or a signature that does not verify over D, returns `4`. If any step fails, the whole transaction rolls back, and the entries written a moment earlier are gone.
 5. **No upgrade key.** Every program is locked with `--final`. A fix is a new program at a new address.
 
-Read an error code together with the program that returned it: QWS-001 `1, 2, 3, 10–16, 20` · qws-pq-verify `4, 0x10–0x12` · qws-pq-mldsa `4, 0x30–0x32` · qws-pq-seal `4, 0x40–0x46`. `4` is shared by the three seal programs on purpose.
+Read an error code together with the program that returned it: QWS-001 `1, 2, 3, 10–16, 20` · qws-pq-verify `4, 0x10–0x12` · qws-pq-mldsa `4, 0x30–0x32` · qws-pq-seal `4, 0x40–0x46` · qws-sealed `0x50–0x5F`. `4` is shared by the three seal programs on purpose.
 
 ## Check it
 
@@ -99,6 +99,7 @@ Read an error code together with the program that returned it: QWS-001 `1, 2, 3,
 npm install && npm test
 bash qws-lean/check.sh
 (cd qws-rs/qws-pq-seal && cargo test --release)
+(cd qws-rs/qws-sealed && cargo test --release)
 (cd qws-rs/qws-pq-mldsa && cargo test --release)
 solana program show 6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni --url devnet
 solana-verify build qws-rs/qws-pq-seal --library-name qws_pq_seal --arch v3
@@ -116,13 +117,13 @@ On the host, one seal was accepted and 14,333 altered batches or signatures were
 RESULT.md   the result: constants K1–K14, conditions S1–S5, limits L1–L8, where to look W1–W13
 RECORDS.md  the records of every run in one readable file
 qws/        result.json, the JavaScript model, the specs QWS-001…007, and tests against real serialization and every devnet record
-qws-rs/     the programs (qws-program, qws-core, qws-pq-verify, qws-pq-mldsa, qws-pq-seal), LiteSVM runs, devnet scripts and records
-qws-lean/   the Lean 4 theorems (QWS.lean, Binding.lean) and check.sh
+qws-rs/     the programs (qws-program, qws-core, qws-pq-verify, qws-pq-mldsa, qws-pq-seal, and qws-sealed: version 2, not deployed), LiteSVM runs, devnet scripts and records
+qws-lean/   the Lean 4 theorems (QWS.lean, Binding.lean, and Sealed.lean for version 2) and check.sh
 ```
 
-## Next: version 2, a design
+## Next: version 2, written, not deployed
 
-[QWS-007](qws/specs/QWS-007-sealed-registry.md) is one program for the registry and the seal. Nothing is written without a seal, the seal names the sender, and a proof enters a registry once for everyone. The program is not written yet. Mainnet is a separate decision, and nothing is deployed there: [what it would protect, and what it would not](MAINNET-SCOPE.md). Reviews are welcome at any time: [REVIEW.md](REVIEW.md).
+[QWS-007](qws/specs/QWS-007-sealed-registry.md) is one program for the registry and the seal. Nothing is written without a seal, the seal names the sender, and a proof enters a registry once for everyone. The program is [`qws-sealed`](qws-rs/qws-sealed/src/lib.rs): tested on the host and in the Solana VM ([record](qws-rs/tests-svm/qws007-vm.json)), its model proved in Lean ([`Sealed.lean`](qws-lean/Sealed.lean)). The verifiable build and devnet come next. Mainnet is a separate decision, and nothing is deployed there: [what it would protect, and what it would not](MAINNET-SCOPE.md). Reviews are welcome at any time: [REVIEW.md](REVIEW.md).
 
 ## Beside us
 

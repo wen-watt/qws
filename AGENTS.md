@@ -14,5 +14,6 @@ Run the checks:
 npm install && npm test
 bash qws-lean/check.sh
 (cd qws-rs/qws-pq-seal && cargo test --release)
+(cd qws-rs/qws-sealed && cargo test --release)
 (cd qws-rs/qws-pq-mldsa && cargo test --release)
 ```
