@@ -65,7 +65,7 @@ jobs:
           sh -c "$(curl -sSfL https://release.anza.xyz/stable/install)"
           echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
       - run: npm install --no-audit --no-fund
-      - name: Version 2 (QWS-007), built and run in LiteSVM with fresh one-time keys
+      - name: Version 2 (QWS-007), built and run in LiteSVM with one-time test keys
         run: |
           set -o pipefail
           node qws-rs/tests-svm/qws.sealed-vm.env.mjs
@@ -74,6 +74,8 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           npx tsx qws-rs/tests-svm/qws.sealed-vm.cu.ts | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Every check of version 2 is watched (one taken out at a time, a test must fail)
+        run: node qws-rs/scripts/sealed-checks.mjs | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: qws007-vm

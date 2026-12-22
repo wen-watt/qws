@@ -2,6 +2,8 @@
 
 **Devnet only. No third-party security audit has been made** ([the result and its limits](RESULT.md#limits)). Nothing here holds or moves value, and no program in this repository is deployed to mainnet. Mainnet is a separate decision of the owner.
 
+> **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
+
 **Report a problem:** open an issue on this repository. If it is sensitive, open an issue that asks for a private channel and leave the details out. There is no bounty. Every confirmed finding is credited in the changelog and on the main site, with the reporter's consent.
 
 **In scope:**

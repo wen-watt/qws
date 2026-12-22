@@ -21,7 +21,7 @@ jobs:
           curl -sSL -o /tmp/lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
           tar --zstd -xf /tmp/lean.tar.zst -C /tmp
           echo "/tmp/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
-      - name: 30 theorems of version 1 and 15 of version 2, standard axioms only, no sorry
+      - name: 30 theorems of version 1 and 43 of version 2, standard axioms only, no sorry
         run: bash qws-lean/check.sh
   rust:
     runs-on: ubuntu-latest
