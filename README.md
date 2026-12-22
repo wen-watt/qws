@@ -141,6 +141,8 @@ QWS is one part of a larger open world. The main site and its repository stay ca
 | [The key and the message](https://wen-watt.github.io/qws/key/) | the result in signs and constants, and the key to them |
 | [Where to begin: three places](https://wen-watt.github.io/qws/key/#start) | for an engineer with ten minutes |
 | [Keccak in a sealed batch](qws/notes/keccak-share.md) | why Falcon-512 has two prices in the VM, and what a Keccak syscall would touch |
+| [Version 2 on devnet, the whole record](qws-rs/devnet/sealed-devnet-keeper.json) | 113 transactions with their bytes, logs and signatures; `node qws-rs/devnet/sealed-check.mjs` checks them without the network |
+| [Which limits version 2 closes](qws/reviews/k14-answer-2026-12-22.md) | a public answer, word for word, read against the specification |
 | [Two questions, two answers](qws/reviews/two-answers-2026-12-22.md) | what holds, what is open, who should look first; word for word, read against the record |
 | [QWS live](https://wen-watt.github.io/qws/) | the web version for everyone: devnet read live, no wallet |
 | [QWS page](https://wen-watt.github.io/lab/qws.html) | the whole model, live checks and the technology strip |
