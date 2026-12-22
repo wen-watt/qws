@@ -5,13 +5,14 @@
   "policy": "https://github.com/wen-watt/qws/blob/main/SECURITY.md",
   "source_code": "https://github.com/wen-watt/qws",
   "preferred_languages": "en",
-  "auditors": "None: not audited",
+  "auditors": "None. How it was checked, and the limits: https://github.com/wen-watt/qws/blob/main/DEVNET-STAGE.md",
   "networks": "devnet only",
   "programs": {
     "qws-001": "2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C",
     "qws-pq-verify": "55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG",
     "qws-pq-mldsa": "BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k",
-    "qws-pq-seal": "Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu"
+    "qws-pq-seal": "Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu",
+    "qws-pq-seal-verifiable": "6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni"
   },
-  "upgrade_authority": "none (all four, --final)"
+  "upgrade_authority": "none (all five, --final)"
 }

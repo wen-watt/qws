@@ -23,7 +23,7 @@ The full terms live on the main site: [QWS · rights of use](https://wen-watt.gi
 1. Never ask for, accept, store or type a seed phrase or a private key. Use public addresses only.
 2. Devnet first. Mainnet only after the gate in [QWS-006](qws/specs/QWS-006-pq-seal.md) and the owner's explicit yes.
 3. No prices, forecasts or trading advice. QWS protects records, not wallets and not prices.
-4. Never claim an audit: this code is not audited.
+4. Never claim an audit. Say how it was checked, and link the limits ([DEVNET-STAGE.md](DEVNET-STAGE.md)).
 5. Do not call other projects scams without evidence. Credit the people whose work you build on.
 6. Every claim follows a measurement: no "first", "only" or "fastest" without our own run and the other side's published numbers side by side.
 
