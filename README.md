@@ -5,7 +5,7 @@ A receipt, a warranty or a pass is written once, sealed by Falcon-512 or ML-DSA-
 
 **See it live, as anyone can:** [wen-watt.github.io/qws](https://wen-watt.github.io/qws/) reads Solana devnet from your browser, with no wallet: the programs, the registries and their pinned keys.
 
-Canonical home: [wen-watt.github.io/lab/qws.html](https://wen-watt.github.io/lab/qws.html) · the whole road in one post: [One Seal, Two Lattices](https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html) · **devnet only, not audited.**
+Canonical home: [wen-watt.github.io/lab/qws.html](https://wen-watt.github.io/lab/qws.html) · the whole road in one post: [One Seal, Two Lattices](https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html) · **devnet only** · [how it was checked, and the limits](DEVNET-STAGE.md)
 
 ## We just completed (Solana devnet, December 21, 2026)
 
@@ -79,13 +79,14 @@ On December 14, 2026, Squads approved a multisig transaction on Solana mainnet w
 ## What we do not claim
 
 - Not "the first", not "the only path", not "faster than everyone". The Falcon and ML-DSA numbers compare these builds under this rule; they are not a ranking of the algorithms.
-- Devnet only. Not audited. Mainnet only after the gate in QWS-006 and the owner's explicit yes.
+- Devnet only. No third-party security audit has been made; what was checked, and what was not: [DEVNET-STAGE.md](DEVNET-STAGE.md).
+- The seal covers transactions that include the seal check; QWS-001 does not ask for it itself.
 - The Lean binding rests on two named assumptions: the digest has no collision, and the signature cannot be forged.
 - No prices, no forecasts. QWS protects records, not wallets and not prices.
 
 ## Before mainnet
 
-The gate is written in [QWS-006](qws/specs/QWS-006-pq-seal.md): devnet run ✓, records ✓, Lean ✓, lock ✓, a one-page scope ✓ ([MAINNET-SCOPE.md](MAINNET-SCOPE.md)), a verifiable build ✓ and a deployment from it ✓ (Dec 21: `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni`, hash on chain = build `1d9f6df9…b396`, locked), one open question (does QWS-001 itself require the seal? see [REVIEW.md](REVIEW.md)), an outside review, then the owner's explicit yes (given 2026-12-21; mainnet only after the outside review).
+The gate is written in [QWS-006](qws/specs/QWS-006-pq-seal.md): devnet run ✓, records ✓, Lean ✓, lock ✓, a one-page scope ✓ ([MAINNET-SCOPE.md](MAINNET-SCOPE.md)), a verifiable build ✓ and a deployment from it ✓ (Dec 21: `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni`, hash on chain = build `1d9f6df9…b396`, locked), the scope of the seal settled ✓ (Dec 22), the owner's yes ✓. Still running: the 22 refusals on `6nit2t…`. The mainnet deployment itself is a separate decision. How the devnet stage was checked, why we do not wait, and the limits: [DEVNET-STAGE.md](DEVNET-STAGE.md). Reviews are welcome at any time: [REVIEW.md](REVIEW.md).
 
 ## Part of WEN
 
