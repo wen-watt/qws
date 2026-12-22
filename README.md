@@ -139,6 +139,9 @@ QWS is one part of a larger open world. The main site and its repository stay ca
 |---|---|
 | [wen-watt.github.io](https://wen-watt.github.io/) · [repository](https://github.com/wen-watt/wen-watt.github.io) | the Wen Almanac and the Wen Open Lab, where every QWS step is written first |
 | [The key and the message](https://wen-watt.github.io/qws/key/) | the result in signs and constants, and the key to them |
+| [Where to begin: three places](https://wen-watt.github.io/qws/key/#start) | for an engineer with ten minutes |
+| [Keccak in a sealed batch](qws/notes/keccak-share.md) | why Falcon-512 has two prices in the VM, and what a Keccak syscall would touch |
+| [Two questions, two answers](qws/reviews/two-answers-2026-12-22.md) | what holds, what is open, who should look first; word for word, read against the record |
 | [QWS live](https://wen-watt.github.io/qws/) | the web version for everyone: devnet read live, no wallet |
 | [QWS page](https://wen-watt.github.io/lab/qws.html) | the whole model, live checks and the technology strip |
 | [We Just Completed](https://wen-watt.github.io/posts/we-just-completed-two-post-quantum-seals-one-rule-22-of-22-refused.html) · [Part 1](https://wen-watt.github.io/posts/the-weight-of-every-line-ten-technologies-that-seal-what-is-written.html) · [Part 2](https://wen-watt.github.io/posts/ten-proofs-anyone-can-check-the-weight-given-openly.html) | the road to this result, in three posts |

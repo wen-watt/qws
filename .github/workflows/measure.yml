@@ -74,12 +74,19 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           npx tsx qws-rs/tests-svm/qws.sealed-vm.cu.ts | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Keccak in a sealed batch (8 or 9 permutations for Falcon-512, 9 for ML-DSA-44)
+        run: |
+          set -o pipefail
+          (cd qws-rs/keccak-loop && cargo build-sbf)
+          npx tsx qws-rs/tests-svm/qws.keccak-share.ts | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Every check of version 2 is watched (one taken out at a time, a test must fail)
         run: node qws-rs/scripts/sealed-checks.mjs | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: qws007-vm
-          path: qws-rs/tests-svm/qws007-vm.json
+          path: |
+            qws-rs/tests-svm/qws007-vm.json
+            qws-rs/tests-svm/keccak-share.json
   verifiable:
     runs-on: ubuntu-latest
     continue-on-error: true
