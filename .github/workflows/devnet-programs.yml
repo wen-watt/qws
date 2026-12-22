@@ -1,48 +1,24 @@
 name: devnet-programs
-# Reads devnet only: is each program there, does it have no upgrade key, and are its bytes the ones of the build.
-# No key and no transaction. Started by hand, on a change of this file, and once a week.
+# Reads devnet only: version 2 is there, has no upgrade key, and its bytes are the ones of the build.
+# No key and no transaction. By hand, once a week, and when the script changes.
 on:
   workflow_dispatch:
   schedule:
     - cron: '23 5 * * 3'
   push:
     branches: [main]
-    paths: ['.github/workflows/devnet-programs.yml']
+    paths: ['.github/workflows/devnet-programs.yml', 'qws-rs/devnet/on-chain.mjs']
 permissions:
   contents: read
 jobs:
   read:
     runs-on: ubuntu-latest
     steps:
-      - name: Programs on devnet
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Version 2 on devnet
         run: |
-          cat > read.mjs <<'JS'
-          import { createHash } from 'node:crypto';
-          const RPC = 'https://api.devnet.solana.com';
-          const want = {
-            '6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni': ['qws-pq-seal, version 1', '1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396'],
-            'Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3': ['qws-sealed, version 2', '64facbc8395e5dc03595bcd9fca00d559b9744aaa649ce3b3b1b1afe484956e2'],
-          };
-          const rpc = async (method, params) => { for (let i = 0; ; i++) try { const r = await (await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) })).json(); if (r.error) throw new Error(JSON.stringify(r.error)); return r.result; } catch (e) { if (i === 6) throw e; await new Promise((f) => setTimeout(f, 2000 * (i + 1))); } };
-          const A = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
-          const b58 = (b) => { let n = BigInt('0x' + Buffer.from(b).toString('hex')), s = ''; while (n) { s = A[Number(n % 58n)] + s; n /= 58n; } for (const x of b) { if (x) break; s = '1' + s; } return s; };
-          const data = async (a) => { const v = (await rpc('getAccountInfo', [a, { encoding: 'base64' }])).value; return v && Buffer.from(v.data[0], 'base64'); };
-          console.log('genesis', await rpc('getGenesisHash', []));
-          let bad = 0;
-          for (const [id, [name, hash]] of Object.entries(want)) {
-            const p = await data(id); if (!p) { console.log(name, id, 'NOT THERE'); bad++; continue; }
-            const at = b58(p.subarray(4, 36)), d = await data(at);
-            let end = d.length; while (end > 45 && d[end - 1] === 0) end--;
-            const got = createHash('sha256').update(d.subarray(45, end)).digest('hex'), none = d[12] === 0;
-            console.log(`${name}\n  program ${id}\n  data ${at}, slot ${d.readBigUInt64LE(4)}, ${end - 45} bytes\n  authority ${none ? 'none' : b58(d.subarray(13, 45))}\n  sha256 ${got} ${got === hash ? '= the build' : 'OTHER BYTES'}`);
-            if (!none || got !== hash) bad++;
-          }
-          const sigs = []; let before;
-          for (;;) { const s = await rpc('getSignaturesForAddress', ['Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3', { limit: 1000, ...(before && { before }) }]); sigs.push(...s); if (s.length < 1000) break; before = s.at(-1).signature; }
-          console.log(`version 2: ${sigs.length} transactions name the program, ${sigs.filter((s) => s.err).length} of them refused`);
-          const codes = {}; for (const s of sigs) if (s.err) { const c = s.err.InstructionError?.[1]?.Custom; const k = c === undefined ? JSON.stringify(s.err) : '0x' + c.toString(16); codes[k] = (codes[k] ?? 0) + 1; }
-          console.log(codes);
-          process.exit(bad ? 1 : 0);
-          JS
           set -o pipefail
-          node read.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+          node qws-rs/devnet/on-chain.mjs write | tee -a "$GITHUB_STEP_SUMMARY"
+          echo RECORD; cat qws-rs/devnet/sealed-on-chain.json
