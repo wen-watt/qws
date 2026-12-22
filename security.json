@@ -5,7 +5,7 @@
   "policy": "https://github.com/wen-watt/qws/blob/main/SECURITY.md",
   "source_code": "https://github.com/wen-watt/qws",
   "preferred_languages": "en",
-  "auditors": "None. How it was checked, and the limits: https://github.com/wen-watt/qws/blob/main/DEVNET-STAGE.md",
+  "auditors": "None. The result, its conditions and its limits: https://github.com/wen-watt/qws/blob/main/RESULT.md",
   "networks": "devnet only",
   "programs": {
     "qws-001": "2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C",

@@ -1,6 +1,6 @@
 # Security
 
-**Devnet only. No third-party security audit has been made** ([what was checked, and the limits](DEVNET-STAGE.md)). Nothing here holds or moves value, and no program in this repository is deployed to mainnet. Mainnet is a separate decision of the owner.
+**Devnet only. No third-party security audit has been made** ([the result and its limits](RESULT.md#limits)). Nothing here holds or moves value, and no program in this repository is deployed to mainnet. Mainnet is a separate decision of the owner.
 
 **Report a problem:** open an issue on this repository. If it is sensitive, open an issue that asks for a private channel and leave the details out. There is no bounty. Every confirmed finding is credited in the changelog and on the main site, with the reporter's consent.
 
