@@ -1,0 +1,30 @@
+name: release-sealed
+# The verifiable build of qws-sealed (version 2, QWS-007) as a file to deploy on devnet. Started by hand.
+# The build runs in the image pinned by qws-rs/qws-sealed/Cargo.toml; anyone can repeat it and get the same hash.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Host tests first
+        run: cd qws-rs/qws-sealed && cargo test --release
+      - name: solana-verify
+        run: cargo install solana-verify --locked
+      - name: Verifiable build (Docker, pinned image)
+        run: solana-verify build "$GITHUB_WORKSPACE/qws-rs/qws-sealed" --library-name qws_sealed --arch v3 2>&1 | tail -40
+      - name: Hash and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=qws-rs/qws-sealed/target/deploy/qws_sealed.so
+          flags=$(od -An -tx1 -j48 -N4 "$f" | tr -d " \n")
+          test "$flags" = "03000000"
+          hash=$(solana-verify get-executable-hash "$f")
+          printf '%s\n' "$hash" > qws_sealed.hash
+          printf 'The program of QWS-007 (version 2), built by CI in the pinned image from this commit, for Solana devnet.\n\nHash (`solana-verify get-executable-hash`): `%s`\n\nRepeat it: `solana-verify build qws-rs/qws-sealed --library-name qws_sealed --arch v3`\n\nHow to run it: [qws-rs/devnet/README.md](https://github.com/wen-watt/qws/blob/main/qws-rs/devnet/README.md). Devnet only. No third-party security audit has been made.\n' "$hash" > notes.md
+          cat notes.md | tee -a "$GITHUB_STEP_SUMMARY"
+          gh release create qws-sealed-devnet "$f" qws_sealed.hash --prerelease --target "$GITHUB_SHA" --title "qws-sealed for devnet (QWS-007, version 2)" --notes-file notes.md
