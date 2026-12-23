@@ -4,9 +4,9 @@ title: "Does not match: "
 body:
   - type: input
     id: where
-    attributes: { label: Where is the line?, description: "Page, file or code such as K5" }
+    attributes: { label: "Where is the line?", description: "Page, file or code such as K5" }
     validations: { required: true }
   - type: textarea
     id: says
-    attributes: { label: What does it say, and what does the source say? }
+    attributes: { label: "What does it say, and what does the source say?"}
     validations: { required: true }

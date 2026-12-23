@@ -4,16 +4,16 @@ title: "Compare: "
 body:
   - type: input
     id: other
-    attributes: { label: Link to the other work }
+    attributes: { label: "Link to the other work"}
     validations: { required: true }
   - type: input
     id: decision
-    attributes: { label: Which decision of QWS is it about?, placeholder: "P10" }
+    attributes: { label: "Which decision of QWS is it about?", placeholder: "P10" }
     validations: { required: true }
   - type: textarea
     id: date
-    attributes: { label: What is the strongest date of the other work?, description: "A slot, a merge, a release or an archive visit weighs more than a commit date" }
+    attributes: { label: "What is the strongest date of the other work?", description: "A slot, a merge, a release or an archive visit weighs more than a commit date" }
     validations: { required: true }
   - type: textarea
     id: lines
-    attributes: { label: The lines, the bytes or the numbers that are the same }
+    attributes: { label: "The lines, the bytes or the numbers that are the same"}
