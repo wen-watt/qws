@@ -18,7 +18,7 @@ WEN · nothing to trust, everything to check.
 
 | Where | What you find |
 |---|---|
-| [**Where WEN comes from**](RIGHTS.md#where-wen-comes-from) | first of all: the poem of @weremeow, its NFT, the mint and the burn, read from the network |
+| [**Where WEN comes from**](RIGHTS.md#where-wen-comes-from) | first of all: the poem of @weremeow, and its NFT, the mint and the burn as the network shows them |
 | [**RIGHTS.md**](RIGHTS.md) | all rights on one page: what holds for you, the line to copy, every document that belongs to it, and which one comes first if two differ |
 | [**The same on the web**](https://wen-watt.github.io/qws/protocol/) | with the whole protocol, version 1.2, the path of proof and the questions |
 | [PROTOCOL.md](PROTOCOL.md) | the rules, and [section 11](PROTOCOL.md#11-proof-decision-responsibility): what the proof settles, who decides, who is responsible |
