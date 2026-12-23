@@ -15,7 +15,7 @@ This repository is open. This page brings into it the same terms of use that the
 **The whole protocol,** with what is a duty under a licence, what is a rule of the project and what is a request: [PROTOCOL.md](PROTOCOL.md). In an act that cannot be undone the name comes first: which decisions, and that the ground is WEN. WEN itself stays free of any condition. What the code is built from: [the record of rights](qws/RIGHTS.md).
 
 ## 2. The rights of use for QWS
-The full terms live on the main site: [QWS · rights of use](https://wen-watt.github.io/lab/qws.html#qws-rights). In short:
+All of them in one document: [RIGHTS.md](RIGHTS.md), and [the same on the web](https://wen-watt.github.io/qws/protocol/) with the whole protocol. In short:
 - You may learn from QWS, check it, teach it and use its code and specs in your own systems.
 - In your code, architecture and documents, name **Quantum Wen Save (QWS)** and **WEN** as the source, with the codes of the decisions you use ([how to write it](PROVENANCE.md#how-to-name-the-source)).
 - If two works look alike, they are compared in public: the older date, then the bytes and the rule, then the path from draft to run ([the order](PROVENANCE.md#when-two-works-look-alike)).

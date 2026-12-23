@@ -12,6 +12,20 @@
 
 WEN · nothing to trust, everything to check.
 
+## Rights: one document
+
+**Open to everyone, for commercial work too. One duty: say which decisions of QWS you use, and that the ground is WEN.** You decide about your own use, and you carry the responsibility.
+
+| Where | What you find |
+|---|---|
+| [**RIGHTS.md**](RIGHTS.md) | all rights on one page: what holds for you, the line to copy, every document that belongs to it, and which one comes first if two differ |
+| [**The same on the web**](https://wen-watt.github.io/qws/protocol/) | with the whole protocol, version 1.1, the path of proof and the questions |
+| [PROTOCOL.md](PROTOCOL.md) | the rules, and [section 11](PROTOCOL.md#11-proof-decision-responsibility): what the proof settles, who decides, who is responsible |
+| [PROVENANCE.md](PROVENANCE.md) · [what it is built from](qws/RIGHTS.md) · [the time of the decisions](qws/adoption/README.md) | the evidence: fourteen decisions, P1 to P14, inputs and patents, two clocks |
+| [LICENSE](LICENSE) · [NOTICE](NOTICE) · [OPEN-USE.md](OPEN-USE.md) · [AI-POLICY.md](AI-POLICY.md) | the licences, the names that travel with the code, learn and do not clone |
+
+The path: [wen-watt.github.io](https://wen-watt.github.io/) → [QWS, live](https://wen-watt.github.io/qws/) → [rights](https://wen-watt.github.io/qws/protocol/) → [start today](https://wen-watt.github.io/qws/start/).
+
 ## The result
 
 | Code | Constant | In plain words |
