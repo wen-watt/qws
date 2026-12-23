@@ -4,7 +4,7 @@
 
 > In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 32 bytes: a hash of the proof, the sender, the mint and the epoch. An entry is sealed when conditions S1 to S5 hold. If any instruction of its transaction fails, none of its entries stay.
 
-> **Key note. Name the base, then build on it.** If you take the model of Quantum Wen Save (QWS) into your own project, say so: **QWS, on the ground of WEN**, with the codes of the decisions you use. Twelve decisions, P1 to P12, each with its date, bytes, fingerprint and, where it ran, its slot: [PROVENANCE.md](PROVENANCE.md). Build on top, not beside. Learning, teaching, research and every other non-commercial use are welcome without a question.
+> **Key note. Name the base, then build on it.** If you take the model of Quantum Wen Save (QWS) into your own project, say so: **QWS, on the ground of WEN**, with the codes of the decisions you use. Twelve decisions, P1 to P12, each with its date, bytes, fingerprint and, where it ran, its slot: [PROVENANCE.md](PROVENANCE.md). Build on top, not beside. Learning, teaching, research and every other non-commercial use are welcome without a question. In an act that cannot be undone the name comes first: [the protocol](PROTOCOL.md) and its check, and [the record of rights](qws/RIGHTS.md).
 
 **[The key and the message for engineers](https://wen-watt.github.io/qws/key/)** · **[RESULT.md](RESULT.md)**: every constant, condition and limit with its source · [result.json](qws/result.json) for machines · [read devnet live](https://wen-watt.github.io/qws/), no wallet
 

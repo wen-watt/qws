@@ -8,9 +8,11 @@ This repository is open. This page brings into it the same terms of use that the
 
 ## 1. What is open, and under which licence
 - **Code** (everything under `qws/`, `qws-rs/` and `qws-lean/`): Apache-2.0 ([LICENSE](LICENSE)). Use it, change it, build on it, commercially too. Keep the [NOTICE](NOTICE).
-- **Texts** (READMEs, specs, posts quoted here): CC BY 4.0. Credit: "Quantum Wen Save, Wen Open Lab · wen-watt.github.io".
+- **Texts** (READMEs, specs, posts quoted here): CC BY 4.0. The credit that we ask for: "Quantum Wen Save (QWS), Wen Open Lab, https://github.com/wen-watt/qws. Decisions used: P… Ground: WEN, WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk", and what you changed.
 - **Upstream code** keeps its own licence. The verifiers inside `qws-pq-mldsa`, `qws-pq-seal` and `qws-sealed` are Blueshift's `solana-ml-dsa` and `solana-falcon512` (MIT).
 - **Records** (`qws-rs/devnet/*-keeper.json`) are public facts from Solana devnet. Anyone can re-read them in an explorer.
+
+**The whole protocol,** with what is a duty under a licence, what is a rule of the project and what is a request: [PROTOCOL.md](PROTOCOL.md). In an act that cannot be undone the name comes first: which decisions, and that the ground is WEN. WEN itself stays free of any condition. What the code is built from: [the record of rights](qws/RIGHTS.md).
 
 ## 2. The rights of use for QWS
 The full terms live on the main site: [QWS · rights of use](https://wen-watt.github.io/lab/qws.html#qws-rights). In short:
