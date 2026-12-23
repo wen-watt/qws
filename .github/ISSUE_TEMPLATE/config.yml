@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: The record of decisions, and how to name the source
+    url: https://github.com/wen-watt/qws/blob/main/PROVENANCE.md
+    about: Read this first. Most questions about use are answered there.

@@ -1,0 +1,12 @@
+name: A line does not match its source
+description: A number, a link or a sentence that is not what the record says. Thank you for checking.
+title: "Does not match: "
+body:
+  - type: input
+    id: where
+    attributes: { label: Where is the line?, description: "Page, file or code such as K5" }
+    validations: { required: true }
+  - type: textarea
+    id: says
+    attributes: { label: What does it say, and what does the source say? }
+    validations: { required: true }

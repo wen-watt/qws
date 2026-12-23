@@ -1,0 +1,27 @@
+name: I build on QWS, or I want to work together
+description: Every request starts here, in public. There is no other door.
+title: "Built on QWS: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Name the base first, then say what is yours. Please do not write a seed phrase, a private key or a price here. Joint work begins only after a written agreement of both sides.
+  - type: input
+    id: decisions
+    attributes: { label: Which decisions do you use?, description: "Codes from PROVENANCE.md, for example P1, P6, P10", placeholder: "P1, P6, P10" }
+    validations: { required: true }
+  - type: textarea
+    id: changed
+    attributes: { label: What do you change in them? }
+    validations: { required: true }
+  - type: textarea
+    id: new
+    attributes: { label: What is new and yours? }
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes: { label: Link to the code or the text }
+  - type: dropdown
+    id: level
+    attributes: { label: What do you look for?, options: ["To name my extension", "To contribute with a pull request", "To work together under an agreement"] }
+    validations: { required: true }

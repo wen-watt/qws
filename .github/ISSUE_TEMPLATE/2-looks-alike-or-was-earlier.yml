@@ -1,0 +1,19 @@
+name: Two works look alike, or somebody was earlier
+description: Compared in public. The older date first, then the bytes and the rule, then the path from draft to run.
+title: "Compare: "
+body:
+  - type: input
+    id: other
+    attributes: { label: Link to the other work }
+    validations: { required: true }
+  - type: input
+    id: decision
+    attributes: { label: Which decision of QWS is it about?, placeholder: "P10" }
+    validations: { required: true }
+  - type: textarea
+    id: date
+    attributes: { label: What is the strongest date of the other work?, description: "A slot, a merge, a release or an archive visit weighs more than a commit date" }
+    validations: { required: true }
+  - type: textarea
+    id: lines
+    attributes: { label: The lines, the bytes or the numbers that are the same }
