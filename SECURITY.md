@@ -6,6 +6,8 @@
 
 **Report a problem:** open an issue on this repository. If it is sensitive, open an issue that asks for a private channel and leave the details out. There is no bounty. Every confirmed finding is credited in the changelog and on the main site, with the reporter's consent.
 
+**What we publish, and when.** The code, the tests, the records and the limits are public, and so are our answers to questions about them: a rule that is only safe while it is hidden is not safe. One thing waits: a weakness that is new and not yet closed. We confirm it, prepare the fix, which here means a new program at a new address, and publish both together, with thanks to the finder.
+
 **In scope:**
 - the programs under `qws-rs/`: QWS-001 (`qws-program`), `qws-pq-verify`, `qws-pq-mldsa`, `qws-pq-seal` and `qws-sealed` (version 2);
 - the digest D, the key pin and the error codes;
