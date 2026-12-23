@@ -4,7 +4,7 @@
 
 > In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 32 bytes: a hash of the proof, the sender, the mint and the epoch. An entry is sealed when conditions S1 to S5 hold. If any instruction of its transaction fails, none of its entries stay.
 
-> **Key note. Name the base, then build on it.** If you take the model of Quantum Wen Save (QWS) into your own project, say so: **QWS, on the ground of WEN**, with the codes of the decisions you use. Fourteen decisions, P1 to P14, each with its date, bytes, fingerprint and, where it ran, its slot: [PROVENANCE.md](PROVENANCE.md). Build on top, not beside. Learning, teaching, research and every other use, commercial too, are welcome without a question. In an act that cannot be undone the name comes first: [the protocol](PROTOCOL.md), version 1.0, and its check, and [the record of rights](qws/RIGHTS.md). Its adoption, P13, stands [between two clocks](qws/adoption/README.md): values of NIST, Solana and Bitcoin inside, signatures of two US timestamp servers after. Who takes the work into a product or an institution decides, checks and carries the responsibility: [section 11](PROTOCOL.md#11-proof-decision-responsibility), P14.
+> **Key note. Name the base, then build on it.** If you take the model of Quantum Wen Save (QWS) into your own project, say so: **QWS, on the ground of WEN**, with the codes of the decisions you use. Fifteen decisions, P1 to P15, each with its date, bytes, fingerprint and, where it ran, its slot: [PROVENANCE.md](PROVENANCE.md). Build on top, not beside. Learning, teaching, research and every other use, commercial too, are welcome without a question. In an act that cannot be undone the name comes first: [the protocol](PROTOCOL.md), version 1.0, and its check, and [the record of rights](qws/RIGHTS.md). Its adoption, P13, stands [between two clocks](qws/adoption/README.md): values of NIST, Solana and Bitcoin inside, signatures of two US timestamp servers after. Who takes the work into a product or an institution decides, checks and carries the responsibility: [section 11](PROTOCOL.md#11-proof-decision-responsibility), P14.
 
 **[You are invited: start today](https://wen-watt.github.io/qws/start/)** · **[The key and the message for engineers](https://wen-watt.github.io/qws/key/)** · **[RESULT.md](RESULT.md)**: every constant, condition and limit with its source · [result.json](qws/result.json) for machines · [read devnet live](https://wen-watt.github.io/qws/), no wallet · [graphs to copy](https://wen-watt.github.io/lab/graphs.html) · [your rights on one page](https://wen-watt.github.io/qws/protocol/) · [Falcon-512 and ML-DSA-44: taken, added, assumed](https://wen-watt.github.io/qws/falcon-512-ml-dsa-44/)
 
@@ -18,10 +18,11 @@ WEN · nothing to trust, everything to check.
 
 | Where | What you find |
 |---|---|
+| [**Where WEN comes from**](RIGHTS.md#where-wen-comes-from) | first of all: the poem of @weremeow, its NFT, the mint and the burn, read from the network |
 | [**RIGHTS.md**](RIGHTS.md) | all rights on one page: what holds for you, the line to copy, every document that belongs to it, and which one comes first if two differ |
-| [**The same on the web**](https://wen-watt.github.io/qws/protocol/) | with the whole protocol, version 1.1, the path of proof and the questions |
+| [**The same on the web**](https://wen-watt.github.io/qws/protocol/) | with the whole protocol, version 1.2, the path of proof and the questions |
 | [PROTOCOL.md](PROTOCOL.md) | the rules, and [section 11](PROTOCOL.md#11-proof-decision-responsibility): what the proof settles, who decides, who is responsible |
-| [PROVENANCE.md](PROVENANCE.md) · [what it is built from](qws/RIGHTS.md) · [the time of the decisions](qws/adoption/README.md) | the evidence: fourteen decisions, P1 to P14, inputs and patents, two clocks |
+| [PROVENANCE.md](PROVENANCE.md) · [what it is built from](qws/RIGHTS.md) · [the time of the decisions](qws/adoption/README.md) | the evidence: fifteen decisions, P1 to P15, inputs and patents, two clocks |
 | [LICENSE](LICENSE) · [NOTICE](NOTICE) · [OPEN-USE.md](OPEN-USE.md) · [AI-POLICY.md](AI-POLICY.md) | the licences, the names that travel with the code, learn and do not clone |
 
 The path: [wen-watt.github.io](https://wen-watt.github.io/) → [QWS, live](https://wen-watt.github.io/qws/) → [rights](https://wen-watt.github.io/qws/protocol/) → [start today](https://wen-watt.github.io/qws/start/).
