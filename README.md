@@ -131,9 +131,10 @@ qws-lean/   the Lean 4 theorems (QWS.lean, Binding.lean, and Sealed.lean, Sorted
 
 **Before you build on it:** [notes for integrators](qws-rs/qws-sealed/README.md).
 - **Fill the batch.** One seal is checked per transaction. A single record costs about 26 times the compute per entry of a full batch of 28 with Falcon-512, and about 27 times with ML-DSA-44.
-- **The client builds legacy transactions, without a lookup table,** and does not switch by the number of records.
+- **The client builds legacy transactions, without a lookup table,** and does not switch by the number of records. The 30 records with a table in the specification come from serialization only; no such transaction has been run on devnet.
 - **The same key bytes in a new account are the same authority, by design.** A new key means a new registry.
-- **Every bad count and length has its own code,** decided before the seal is looked at.
+- **Every bad count and length has its own code,** decided before the seal is looked at. A code names the step that a call has reached; the table gives all of them in order.
+- **The golden vectors name their byte layout,** version 0, field by field. Rust and JavaScript both walk it and hold the hash of the file.
 
 ## Beside us
 
