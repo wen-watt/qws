@@ -2,6 +2,10 @@
 
 **One-time records on Solana under a post-quantum seal, with no key behind the rules.** Solana devnet, versions 1 and 2.
 
+<!-- status:start -->
+> **Where QWS stands (December 24, 2026).** Version 2 is complete and locked on Solana devnet: program Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3, no upgrade key, 42 of 42 bad attempts refused. Protocol 1.2 is adopted, and outside witnesses hold its date. The proof is the expert opinion on the rule: 43 theorems in Lean 4 that the kernel checks on your own machine. They need no title, no signature and no trust in us. The program around them is tested, not proved, no third-party security audit has been made, and nothing runs on mainnet. Whoever adopts QWS decides that, has it certified where that is required, and answers for it.
+<!-- status:end -->
+
 > In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 32 bytes: a hash of the proof, the sender, the mint and the epoch. An entry is sealed when conditions S1 to S5 hold. If any instruction of its transaction fails, none of its entries stay.
 
 > **Key note. Name the base, then build on it.** If you take the model of Quantum Wen Save (QWS) into your own project, say so: **QWS, on the ground of WEN**, with the codes of the decisions you use. Fifteen decisions, P1 to P15, each with its date, bytes, fingerprint and, where it ran, its slot: [PROVENANCE.md](PROVENANCE.md). Build on top, not beside. Learning, teaching, research and every other use, commercial too, are welcome without a question. In an act that cannot be undone the name comes first: [the protocol](PROTOCOL.md), version 1.0, and its check, and [the record of rights](qws/RIGHTS.md). Its adoption, P13, stands [between two clocks](qws/adoption/README.md): values of NIST, Solana and Bitcoin inside, signatures of two US timestamp servers after. Who takes the work into a product or an institution decides, checks and carries the responsibility: [section 11](PROTOCOL.md#11-proof-decision-responsibility), P14.
@@ -113,6 +117,12 @@ All records in one readable file: [RECORDS.md](RECORDS.md). Every transaction of
 Read an error code together with the program that returned it: QWS-001 `1, 2, 3, 10–16, 20` · qws-pq-verify `4, 0x10–0x12` · qws-pq-mldsa `4, 0x30–0x32` · qws-pq-seal `4, 0x40–0x46` · qws-sealed `0x50–0x5F`. `4` is shared by the three seal programs on purpose.
 
 ## Check it
+
+The dates of all decisions, with one command and no package. With `--net` it asks NIST, Solana and Bitcoin themselves:
+
+```bash
+node qws/adoption/verify.mjs --net
+```
 
 ```bash
 npm install && npm test

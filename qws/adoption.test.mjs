@@ -67,11 +67,11 @@ test('the name of P13 stands under both seals on devnet: the keeper record, chec
   assert.ok(new Date(rec.seals[0].time) > new Date('2026-12-23T10:49:03Z'), 'the name went in after the adoption was signed');
 });
 
-test('P13, P14 and P15 stand in blocks of Bitcoin: the finished proofs name them', () => {
+test('P13, P14, P15 and TRUST-1 stand in blocks of Bitcoin: the finished proofs name them', () => {
   const tag = Buffer.from('0588960d73d71901', 'hex'), blocks = (f) => { const b = raw(f), out = []; for (let i = b.indexOf(tag); i >= 0; i = b.indexOf(tag, i + 1)) { let x = 0, s = 0, p = i + tag.length + 1; for (;;) { const v = b[p++]; x += (v & 127) * 2 ** s; s += 7; if (v < 128) break; } out.push(x); } return [...new Set(out)].sort(); };
   for (const c of ['P13', 'P14']) assert.deepEqual(blocks(`./adoption/${c}.json.ots`), [981310, 981312], c);
-  assert.deepEqual(blocks('./adoption/P15.json.ots'), [981322, 981332], 'P15');
-  assert.equal(raw('./adoption/README.md').toString().split('in blocks 981,310 and 981,312').length, 3); assert.ok(raw('./adoption/README.md').toString().includes('in blocks 981,322 and 981,332'));
+  assert.deepEqual(blocks('./adoption/P15.json.ots'), [981322, 981332], 'P15'); assert.deepEqual(blocks('./adoption/TRUST-1.json.ots'), [981353, 981360, 981385], 'TRUST-1');
+  assert.equal(raw('./adoption/README.md').toString().split('in blocks 981,310 and 981,312').length, 3); assert.ok(raw('./adoption/README.md').toString().includes('in blocks 981,322 and 981,332')); assert.ok(raw('./adoption/README.md').toString().includes('in blocks 981,353, 981,360 and 981,385'));
 });
 
 test('the trust model says what the three records say, and never calls a date an approval', () => {
@@ -103,4 +103,15 @@ test('TRUST-1: the trust proof has its date, one second wide, and version 1.0 st
   if (JSON.parse(raw('./adoption/trust-model.json')).version === '1.0') for (const [p, x] of [['TRUST-PROOF.md', '../TRUST-PROOF.md'], ['qws/adoption/trust-model.json', './adoption/trust-model.json']]) assert.equal(sha(raw(x)), f(p), `${p} has changed: give it version 1.1 and a record of its own`);
   for (const p of ['P13', 'P14', 'P15']) for (const x of ['json', 'digicert.tsr', 'sslcom.tsr', 'sigstore.json']) assert.equal(sha(raw(`./adoption/${p}.${x}`)), f(`qws/adoption/${p}.${x}`), p + x);
   assert.ok(raw('./adoption/README.md').toString().includes(h));
+});
+test('one command checks every date: right as it stands, wrong when a byte is changed', async (t) => {
+  const { RECORDS, offline } = await import('./adoption/verify.mjs'), { cpSync, mkdtempSync, writeFileSync, rmSync } = await import('node:fs'), { tmpdir } = await import('node:os'), { join } = await import('node:path');
+  assert.deepEqual(RECORDS, ['P13', 'P14', 'P15', 'TRUST-1']); const all = RECORDS.map(offline); for (const o of all) assert.ok(o.line.every(([ok]) => ok !== false), o.name);
+  assert.deepEqual(all.map((o) => [o.window.nist, o.window.solana]), [[123, 2], [77, 2], [98, 2], [108, 1]]);
+  assert.deepEqual(all[2].blocks.map((x) => [x.height, x.root.slice(0, 8)]), [[981322, '7aa92726'], [981332, '2ea34d5e']], 'the same roots as the client of OpenTimestamps');
+  const md = raw('./reviews/open-eyes-2026-12-23.md').toString(); for (const o of all) assert.ok(md.includes(`| ${o.name} | ${o.window.nist} seconds | ${o.window.solana} second${o.window.solana === 1 ? '' : 's'} |`), o.name);
+  const d = mkdtempSync(join(tmpdir(), 'dates-')); t.after(() => rmSync(d, { recursive: true, force: true })); const run = () => spawnSync('node', [join(d, 'verify.mjs')], { encoding: 'utf8' });
+  cpSync(at('./adoption'), d, { recursive: true }); assert.equal(run().status, 0);
+  const s = JSON.parse(raw('./adoption/P15.sigstore.json')); s.dsseEnvelope.signatures[0].sig = JSON.parse(raw('./adoption/P14.sigstore.json')).dsseEnvelope.signatures[0].sig; writeFileSync(join(d, 'P15.sigstore.json'), JSON.stringify(s)); const x = run(); assert.equal(x.status, 1); assert.match(x.stdout, /WRONG the public log/);
+  cpSync(at('./adoption'), d, { recursive: true }); writeFileSync(join(d, 'P14.json'), raw('./adoption/P14.json').toString().replace('version 1.1', 'version 1.2')); assert.notEqual(run().status, 0, 'one changed word');
 });

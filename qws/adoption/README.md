@@ -74,7 +74,7 @@ P13 holds version 1.0 of the protocol and stays as it is. P14 adds section 11, P
 | **the record** | [`TRUST-1.json`](TRUST-1.json), SHA-256 `61b9728f310d4c8c517bb94cc2c6c65cc9f57cab74af5f9fc487171edfc17185` | 16:28 in New York, 13:28 in California |
 | after | signed by DigiCert and by SSL.com | 21:28:48 |
 | after | the [public log of Sigstore](https://github.com/wen-watt/wen-watt.github.io/attestations/86043773), with the identity of this repository | 21:28:54 |
-| after | Bitcoin, through OpenTimestamps | sent at 21:28; the block follows some hours later |
+| after | Bitcoin, through OpenTimestamps | sent at 21:28, in blocks 981,353, 981,360 and 981,385 |
 
 Version 1.0 of the text and of [its model](trust-model.json) stays as it is. A change is version 1.1, with a record of its own.
 
@@ -92,6 +92,12 @@ On December 23, 2026 the name of P13 went into two new registries on Solana devn
 33 transactions, and 6 of 6 bad attempts refused: the name under a foreign seal, a record with one bit changed, the same name twice. The whole run with its bytes: [`name-devnet-keeper.json`](../../qws-rs/devnet/name-devnet-keeper.json). `node qws-rs/devnet/name-check.mjs` checks 41 signatures and both post-quantum seals without the network.
 
 ## Check it yourself
+Everything at once, with Node 20 or newer and no package:
+```bash
+node qws/adoption/verify.mjs          # in the main repository: node lab/code/qws/adoption/verify.mjs
+node qws/adoption/verify.mjs --net    # and asks NIST, Solana mainnet and Bitcoin themselves
+```
+The same runs [once a week in public](https://github.com/wen-watt/wen-watt.github.io/actions/workflows/verify-records.yml). Or step by step, with the tools of others:
 ```bash
 cd qws/adoption            # in the main repository: lab/code/qws/adoption
 sha256sum P13.json P14.json P15.json
