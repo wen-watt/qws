@@ -1,0 +1,28 @@
+name: Confirm who answers
+description: Ask for a reply from the account wen-watt, and if you wish, for your reference in a commit and on the two sites. Never put a secret here.
+title: "Access check: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        How it works and what it does not show: [PROJECT-VERIFICATION.md](https://github.com/wen-watt/qws/blob/main/PROJECT-VERIFICATION.md). Everything here is public. Please write no sign-in code, password, key, seed phrase, account identifier or contact detail, and none of a confidential application.
+  - type: input
+    id: reference
+    attributes: { label: "Your reference", description: "A fresh, public, harmless string of your own, for example a random word and today's date", placeholder: "amber-lantern 2026-12-30" }
+    validations: { required: true }
+  - type: dropdown
+    id: shown
+    attributes:
+      label: "What should be shown?"
+      options:
+        - "A reply from the account wen-watt"
+        - "A reply, and the reference in a commit of wen-watt/qws"
+        - "A reply, the commit, and the reference on wen-watt.github.io and wen-crypto.com"
+    validations: { required: true }
+  - type: checkboxes
+    id: nothing-secret
+    attributes:
+      label: "Before you send"
+      options:
+        - label: "I put no secret, sign-in code, key or contact detail into this issue."
+          required: true
