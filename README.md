@@ -6,6 +6,8 @@
 > **Where QWS stands (December 24, 2026).** Version 2 is complete and locked on Solana devnet: program Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3, no upgrade key, 42 of 42 bad attempts refused. Protocol 1.2 is adopted, and outside witnesses hold its date. The proof is the expert opinion on the rule: 47 theorems in Lean 4 that the kernel checks on your own machine. They need no title, no signature and no trust in us. The program around them is tested, not proved, no third-party security audit has been made, and nothing runs on mainnet. Whoever adopts QWS decides that, has it certified where that is required, and answers for it.
 <!-- status:end -->
 
+**[Evidence: one document](EVIDENCE.md)** Every claim with its word (proved, measured, dated, assumed), where it lies, how often it is checked, how to check it yourself and what it does not prove. The pair of [the rights](RIGHTS.md); as data: [qws/evidence.json](qws/evidence.json).
+
 **[Technical review: can a second sender record the same proof twice?](TECHNICAL-REVIEW.md)** One case, five steps: the model, the host test and the devnet transactions under both seals, how to rerun it, and where a difference could hide. [The run of December 29, 2026](REPRODUCTION-2026-12-29.md).
 
 > In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 32 bytes: a hash of the proof, the sender, the mint and the epoch. An entry is sealed when conditions S1 to S5 hold. If any instruction of its transaction fails, none of its entries stay.
