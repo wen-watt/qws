@@ -16,6 +16,7 @@ Run the checks:
 ```bash
 npm install && npm test
 bash qws-lean/check.sh
+bash qws-lean/kernels.sh --negative   # optional, about 20 minutes: qws-lean/KERNELS.md
 (cd qws-rs/qws-pq-seal && cargo test --release)
 (cd qws-rs/qws-sealed && cargo test --release)
 (cd qws-rs/qws-pq-mldsa && cargo test --release)
